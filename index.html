@@ -509,8 +509,8 @@
   var NAME = "Камолабону";
 
   function buildName(){
-    var cssW = Math.min(window.innerWidth * .92, 680);
-    var cssH = cssW * .28;
+    var cssW = Math.round(Math.min(window.innerWidth * .92, 680));
+    var cssH = Math.round(cssW * .28);
     nc.width = cssW * DPR; nc.height = cssH * DPR;
     nc.style.width = cssW + "px"; nc.style.height = cssH + "px";
     nctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -525,7 +525,7 @@
     octx.textBaseline = "middle";
     octx.fillStyle = "#fff";
     octx.fillText(NAME, cssW / 2, cssH / 2);
-    var data = octx.getImageData(0, 0, cssW, cssH).data;
+    var data = octx.getImageData(0, 0, off.width, off.height).data;
 
     var gap = Math.max(2, Math.round(cssW / 260));
     var pts = [];
@@ -581,7 +581,7 @@
     if (nameStarted) return;
     nameStarted = true;
     if (document.fonts && document.fonts.load){
-      document.fonts.load('500 60px Unbounded').then(function(){ animateName(); });
+      document.fonts.load('500 60px Unbounded').then(animateName, animateName);
     } else {
       animateName();
     }
