@@ -521,6 +521,13 @@
     var octx = off.getContext("2d");
     var fs = cssW / 7.2;
     octx.font = "500 " + fs + "px Unbounded, sans-serif";
+    // shrift kengroq chiqsa — kanvasga sig'diramiz
+    var tw = octx.measureText(NAME).width;
+    var maxW = cssW * 0.94;
+    if (tw > maxW){
+      fs = fs * maxW / tw;
+      octx.font = "500 " + fs + "px Unbounded, sans-serif";
+    }
     octx.textAlign = "center";
     octx.textBaseline = "middle";
     octx.fillStyle = "#fff";
